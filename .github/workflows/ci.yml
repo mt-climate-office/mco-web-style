@@ -50,6 +50,11 @@ jobs:
       - name: MCO.places unit tests
         run: node tools/check-places.mjs
 
+      # The partner stations: shape, IDs, the county each point is in, and
+      # the helpers. --live (the NDAWN links) is run by hand at release.
+      - name: Partner stations unit tests
+        run: node tools/check-partners.mjs
+
       # tools/conformance.mjs's Help checks on a fixture (a comment that
       # mentions <details> must not change the counts) and its Mesonet
       # origin checks on a good and a bad fixture.

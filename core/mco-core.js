@@ -14,7 +14,7 @@
    drawer · nav rail · bottom control bar · legend in the drawer · station
    panel (sheet) · loading · stepper · segmented fallback · info modal ·
    over-map panel height cap · collapsible panel · collapsible search ·
-   search model · search combobox · URL state.
+   search model · search combobox · partner stations · URL state.
    ========================================================================== */
 (function () {
   'use strict';
@@ -3468,6 +3468,83 @@
         list.removeEventListener('click', onListClick);
       },
     };
+  };
+
+  /* ── Partner stations ──────────────────────────────────────────────────────
+     Stations another network runs that fill HydroMet cells, so the maps of
+     HydroMet stations show them. Today the four NDAWN stations (the North
+     Dakota Agricultural Weather Network, NDSU) in northeastern Montana, in
+     cells S-2, R-2, S-3 and S-4. They have no row in the Mesonet's station
+     registry and no data in its API.
+
+     Read from each station's NDAWN page (station-info.html?station=<id>:
+     location, elevation, period of record) on 2026-11-18. Elevation is in
+     meters, as the registry's is. County is the one the point falls in on
+     map/data/mt_counties_simple.geojson. NDAWN has no public API, sends no
+     CORS headers and forbids framing: a page links out and reads nothing,
+     so no CSP change is needed.
+
+     MCO.partnerStations() returns fresh rows shaped like the API's
+     /stations/ rows, so dots, search, tooltips and ?station= take them
+     unchanged. They count as HydroMet. Each also carries `partner`, and
+     MCO.isPartnerStation(s) tests for it. An app appends them to its
+     catalog and then keeps them out of anything made from Mesonet data:
+     API calls by ID, latest values, health, counts. The 'ndawn-' prefix
+     keeps the IDs apart from registry IDs. MCO.summary.forStation rejects
+     them by design. */
+
+  var NDAWN_BASE = 'https://ndawn.ndsu.nodak.edu';
+  var NDAWN_STATIONS = [
+    { id: 101, slug: 'dooley',   name: 'Dooley',   cell: 'S-2', county: 'Sheridan',  latitude: 48.83369, longitude: -104.38458, elevation: 783, since: '2017-04-13' },
+    { id: 100, slug: 'redstone', name: 'Redstone', cell: 'R-2', county: 'Sheridan',  latitude: 48.82451, longitude: -104.84179, elevation: 731, since: '2017-04-12' },
+    { id: 99,  slug: 'dagmar',   name: 'Dagmar',   cell: 'S-3', county: 'Sheridan',  latitude: 48.55549, longitude: -104.34760, elevation: 642, since: '2017-04-12' },
+    { id: 90,  slug: 'froid',    name: 'Froid',    cell: 'S-4', county: 'Roosevelt', latitude: 48.25794, longitude: -104.49668, elevation: 656, since: '2015-09-17' },
+  ];
+
+  // New objects on every call: an app may add fields to its rows.
+  MCO.partnerStations = function () {
+    return NDAWN_STATIONS.map(function (n) {
+      return {
+        station: 'ndawn-' + n.slug,
+        name: n.name,
+        sub_network: 'HydroMet',
+        status: 'active',
+        ace_grid: n.cell,
+        county: n.county,
+        latitude: n.latitude,
+        longitude: n.longitude,
+        elevation: n.elevation,
+        date_installed: n.since,
+        partner: {
+          network: 'NDAWN',
+          operator: 'NDSU',
+          id: n.id,
+          homeUrl: NDAWN_BASE + '/',
+          stationUrl: NDAWN_BASE + '/station-info.html?station=' + n.id,
+          currentUrl: NDAWN_BASE + '/current/' + n.slug + '.html',
+        },
+      };
+    });
+  };
+
+  MCO.isPartnerStation = function (s) { return !!(s && s.partner); };
+
+  // A station's name as a page shows it. A partner's says whose it is,
+  // since its dot looks like every other: 'Froid (NDAWN)'.
+  MCO.stationName = function (s) {
+    if (!s) return '';
+    var name = s.name || s.station;
+    return s.partner ? name + ' (' + s.partner.network + ')' : name;
+  };
+
+  // The links a partner's detail shows in place of the dashboard and API
+  // links, as [{label, href}]; null for a Mesonet station.
+  MCO.partnerLinks = function (s) {
+    if (!s || !s.partner) return null;
+    return [
+      { label: 'Current conditions', href: s.partner.currentUrl },
+      { label: s.partner.network + ' station page', href: s.partner.stationUrl },
+    ];
   };
 
   /* ── URL state ─────────────────────────────────────────────────────────────

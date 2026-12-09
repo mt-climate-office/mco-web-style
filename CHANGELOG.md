@@ -4,6 +4,26 @@ All notable changes to mco-web-style. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows the SemVer
 policy in README.md.
 
+## [1.5.0] — 2026-12-09
+
+MINOR: the partner stations, so every map of HydroMet stations shows the
+four NDAWN stations that fill HydroMet cells. Only `core/mco-core.js`
+changes; nothing to migrate.
+
+- **`MCO.partnerStations()`**: Dooley, Redstone, Dagmar and Froid, run by
+  NDAWN (NDSU) in cells S-2, R-2, S-3 and S-4. New rows on each call, shaped
+  like the API's `/stations/` rows (`sub_network: 'HydroMet'`, a county,
+  IDs `ndawn-<name>`), each with a `partner` block (`network`, `operator`,
+  `id`, `homeUrl`, `stationUrl`, `currentUrl`). Moved from HydroMet Build's
+  `app.js`, with a county added.
+- **`MCO.isPartnerStation(s)`**, **`MCO.stationName(s)`** ('Froid (NDAWN)')
+  and **`MCO.partnerLinks(s)`** (NDAWN's two pages, or null).
+- The Mesonet has no data for them: an app keeps them out of API calls by
+  ID, latest values, health and counts. NDAWN is link-out only, so the CSP
+  is unchanged.
+- `tools/check-partners.mjs` (CI); `--live` checks the NDAWN links and the
+  live catalog. The demo's Places card searches them.
+
 ## [1.4.0] — 2026-11-24
 
 MINOR: a live social card for map apps. No published CSS or JS changes; the
