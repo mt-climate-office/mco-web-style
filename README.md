@@ -26,10 +26,10 @@ tags), inline [`snippets/anti-flash.html`](snippets/anti-flash.html), and add
 
 ```html
 <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.4.0/theme/mco-theme.css"
+      href="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.5.0/theme/mco-theme.css"
       integrity="sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.4.0/core/mco-core.js"
-        integrity="sha384-Lg1ZYKs0QP/c+2yHsq7uESujpfwptLkhliGBSfiL1ujTp546sMarq5wDVwfu6+Fn" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.5.0/core/mco-core.js"
+        integrity="sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6" crossorigin="anonymous"></script>
 ```
 
 Everything lands on `window.MCO` (classic scripts — no bundler, no imports).
@@ -75,6 +75,21 @@ stations, n)`, `stationsFor()`, `announcement()` and `formatMiles()` are the
 pieces, for an app that draws its own field. Location is asked for only by
 `locate()` / `nearMe()`, which an app calls from a button press; a refusal
 rejects with a `reason` (`denied`, `unavailable`, `timeout`, `unsupported`).
+
+Maps of HydroMet stations also show the four NDAWN stations (NDSU) that fill
+HydroMet cells in the northeast. Core has them (1.5.0):
+
+```js
+stations = catalog.concat(MCO.partnerStations());   // rows shaped like /stations/
+MCO.isPartnerStation(s);   // true for those four
+MCO.stationName(s);        // 'Froid (NDAWN)'; a Mesonet station's plain name
+MCO.partnerLinks(s);       // [{label, href}] to NDAWN's pages; null for a Mesonet station
+```
+
+They count as HydroMet and have `ndawn-<name>` IDs. The Mesonet has no data
+for them: keep them out of API calls by ID, latest values, health and counts,
+and show `partnerLinks` instead of the dashboard and API links. NDAWN is
+link-out only, so the CSP is unchanged.
 
 Apps that show a station's current conditions in one sentence add
 `summary/mco-summary.js` (`MCO.summary`, 0.17.0): "Partly cloudy tonight,
@@ -127,7 +142,7 @@ A consumer's unit tests (vitest, `node:test`) use the same pinned bytes the
 page loads, not a copy. The kit has no package, so:
 
 1. Fetch the pinned files once, for example
-   `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.4.0/core/mco-core.js`
+   `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.5.0/core/mco-core.js`
    and `…@0.19.0/photos/mco-photos.js`, into a cache directory, and check
    each against the `integrity` hash your `index.html` pins (sha384, base64)
    before using it. A mismatch fails the run.
@@ -180,11 +195,11 @@ CSS custom properties, kept in lockstep by CI.
 | `exemplar/` | Reference station-map app — every HOUSE-STYLE convention composed, with §-cited comments | new-app template |
 | `tools/` | CI gates (tokens, contrast, SRI, axe + keyboard probes), `conformance.mjs` (score a consumer), `consumer-verify.mjs` (verify-harness skeleton), `preview/` (live social card) | kit maintainers, migrators |
 
-## SRI hashes — v1.4.0
+## SRI hashes — v1.5.0
 
 ```
 theme/mco-theme.css      sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn
-core/mco-core.js         sha384-Lg1ZYKs0QP/c+2yHsq7uESujpfwptLkhliGBSfiL1ujTp546sMarq5wDVwfu6+Fn
+core/mco-core.js         sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6
 map/mco-map.js           sha384-e0qIyit6dZojkXI677UlnDsT21wfxDYDRH6tisxwamJWoUkFoM+T6A3YgkEs6KtE
 map/cog-protocol.js      sha384-lwN2FaUyI4JiDktg2vvSnSVAZ0izKJ9v7Uz/b+p6Z0d3P73PYZFMJoCBVtu3VeU8
 palette/mco-palette.js   sha384-mtdhOYFvyU0JAkjqYKGQdb01xBkaJEHn9EKyEXVFQw4TCdz3l0M+T/tYHlHhj6aJ
@@ -220,7 +235,8 @@ Rules that keep consumers safe:
 2. Run the gates locally:
    `node --check core/mco-core.js map/mco-map.js map/cog-protocol.js palette/mco-palette.js photos/mco-photos.js places/mco-places.js summary/mco-summary.js` ·
    `node tools/check-tokens.mjs` · `node tools/check-contrast.mjs` · `node tools/check-photos.mjs` ·
-   `node tools/check-places.mjs` · `node tools/check-summary.mjs`
+   `node tools/check-places.mjs` · `node tools/check-summary.mjs` ·
+   `node tools/check-partners.mjs --live`
 3. Eyeball `demo/` in all three themes: `python3 -m http.server 8000` from the
    repo root → `http://localhost:8000/demo/`.
 4. **Freeze** the published css/js files (`tools/sri.sh` lists them). Bump the `@version` in

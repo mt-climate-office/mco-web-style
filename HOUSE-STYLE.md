@@ -1157,6 +1157,13 @@ boundary needs an outline on light basemaps.
   literal). Keyboard focus is `MCO.map.focusPaint()` (`--accent-line`,
   distinct from selection). Add an invisible `MCO.map.hitPaint()` layer
   (≥ 22 px across) as the click/tap target.
+- **Partner stations** (1.5.0): a map of HydroMet stations also shows
+  `MCO.partnerStations()`, the four NDAWN stations that fill HydroMet cells.
+  They are dots like any other and count as HydroMet. Their names say whose
+  they are (`MCO.stationName`: "Froid (NDAWN)"). Their detail links out with
+  `MCO.partnerLinks`, never to the dashboard or the API. The Mesonet has no
+  data for them, so they stay out of every value, health state and count, and
+  no request is made by their IDs.
 - **Colocated stations** (0.21.0): stations at one site (lat/lon equal to 4
   decimals, ~11 m) are **one marker with a count badge and a spider**, through
   `MCO.map.colocation(map, {source, rank, visible, properties, anchorLayers,

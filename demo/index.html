@@ -449,7 +449,9 @@
        becomes a <code>&lt;select&gt;</code> below 1060px (<code>MCO.initSegmentedFallback</code>).
        The Photos card is <code>MCO.photos.initPhotoControls</code> (0.14.0) over a fixture schedule.
        The Places card is <code>MCO.places.initPlaceSearch</code> (0.16.0): a station, county,
-       reservation, town or ZIP code, over the kit's gazetteer and a fixture of 24 stations.
+       reservation, town or ZIP code, over the kit's gazetteer and a fixture of 24 stations,
+       plus the four NDAWN stations from <code>MCO.partnerStations()</code> (1.5.0), named by
+       <code>MCO.stationName</code>: try “Froid” or “Sheridan County”.
        The Summary card is <code>MCO.summary.summarize</code> (0.17.0): the plain-language
        conditions line, from fixture readings so the demo needs no network.</p>
     <div class="demo-cards">
@@ -860,7 +862,9 @@
   // Stations shaped like the API's /stations/ rows. Real apps pass the
   // catalog; the gazetteer and boundaries load from the kit itself.
   const demoStations = [["aceabsar","Absarokee","HydroMet",45.56,-109.61,"Stillwater"],["aceashla","Ashland","HydroMet",45.57,-106.14,"Powder River"],["aceaugus","Augusta N","HydroMet",47.59,-112.36,"Teton"],["acebozem","Bozeman","HydroMet",45.66,-111.07,"Gallatin"],["acebrady","Brady NE","HydroMet",48.1,-111.66,"Pondera"],["acecrowa","Crow Agency","HydroMet",45.59,-107.44,"Big Horn"],["aceingom","Ingomar","HydroMet",46.66,-107.22,"Rosebud"],["aceround","Roundup","HydroMet",46.58,-108.42,"Musselshell"],["acesidne","Sidney","HydroMet",47.78,-104.25,"Richland"],["arskeogh","Fort Keogh N","AgriMet",46.41,-105.95,"Custer"],["bozmtest","Bozeman Test","AgriMet",45.66,-111.07,"Gallatin"],["csktbira","CSKT Bison Range","HydroMet",47.37,-114.26,"Lake"],["ebarllob","Clearwater SW","AgriMet",46.96,-113.37,"Missoula"],["acebowma","Bowmans Corner NW","HydroMet",47.31,-112.17,"Lewis and Clark"],["acebeltn","Belt NW","HydroMet",47.43,-111.02,"Cascade"],["acebilli","Billings S","HydroMet",45.63,-108.49,"Yellowstone"],["acebusby","Busby S","HydroMet",45.52,-106.93,"Big Horn"],["kalispel","Kalispell E","AgriMet",48.19,-114.14,"Flathead"],["pvbrisbi","Brisbin","AgriMet",45.53,-110.61,"Park"],["acefoxcr","Fox Crossing SW","HydroMet",48.9,-110.75,"Hill"],["acebarth","Barth Spring","HydroMet",47.82,-107.24,"Valley"],["acemiles","Miles City","HydroMet",46.41,-105.95,"Custer"],["acedillo","Dillon","HydroMet",45.27,-112.51,"Beaverhead"],["corvalli","Corvallis","AgriMet",46.33,-114.09,"Ravalli"]]
-    .map(([station, name, sub_network, latitude, longitude, county]) => ({ station, name, sub_network, latitude, longitude, county }));
+    .map(([station, name, sub_network, latitude, longitude, county]) => ({ station, name, sub_network, latitude, longitude, county }))
+    .concat(MCO.partnerStations());   // 1.5.0: the NDAWN stations that fill HydroMet cells
+  const demoStationById = new Map(demoStations.map((s) => [s.station, s]));
   const placeResults = document.getElementById('place-results');
   const placeNote = document.getElementById('place-note');
   const placeList = document.getElementById('place-list');
@@ -873,7 +877,7 @@
     placeList.replaceChildren(...rows.map((r) => {
       const li = document.createElement('li');
       const name = document.createElement('span');
-      name.textContent = r.name;
+      name.textContent = MCO.stationName(demoStationById.get(r.station) || r);
       const dist = document.createElement('span');
       dist.className = 'mco-search-meta';
       dist.textContent = MCO.places.formatMiles(r.miles);
@@ -888,12 +892,16 @@
     input: document.getElementById('place-search'),
     listbox: document.getElementById('place-search-list'),
     label: 'Stations and places',
-    items: () => demoStations.map((s) => ({ id: s.station, label: s.name, group: s.sub_network })),
+    items: () => demoStations.map((s) => ({ id: s.station, label: MCO.stationName(s), group: s.sub_network })),
     stations: () => demoStations,
     value: () => demoStation,
     onSelect: (id) => {
       demoStation = id;
-      MCO.announce(`${demoStations.find((s) => s.station === id).name} selected.`);
+      const s = demoStationById.get(id);
+      // A partner station has no Mesonet data: say where its data is.
+      MCO.announce(MCO.isPartnerStation(s)
+        ? `${MCO.stationName(s)} selected. Its data is on the ${s.partner.network} website.`
+        : `${MCO.stationName(s)} selected.`);
     },
     onPlace: (place, r) => {
       if (!r) showPlaceList(place.name, 'Finding stations…', []);
