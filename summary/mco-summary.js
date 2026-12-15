@@ -388,13 +388,13 @@
      in parallel; each that fails (network, HTTP status, timeout, a shape it
      does not expect) is null, and the sentence is made from the rest. Nothing
      here rejects or returns an error string.
-       mesonet2 /latest/, /observations/hourly/ (ppt, windgust; from Mountain
+       Mesonet /latest/, /observations/hourly/ (ppt, windgust; from Mountain
        midnight two days back), /derived/ppt/ (HydroMet only)
        api.weather.gov /points/{lat},{lon} → its `forecast` URL
-     CSP connect-src: https://mesonet2.climate.umt.edu https://api.weather.gov
+     CSP connect-src: https://mesonet.climate.umt.edu https://api.weather.gov
      A forecast URL that is not on api.weather.gov is never fetched. */
 
-  S.API = 'https://mesonet2.climate.umt.edu/api/v2/';
+  S.API = 'https://mesonet.climate.umt.edu/api/v2/';
   S.NWS = 'https://api.weather.gov/';
   S.TIMEOUT_MS = 20000;   // under the API gateway's 30 s
 

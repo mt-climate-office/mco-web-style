@@ -41,7 +41,7 @@ const SITES = {
   maintenance: { url: 'https://mesonet.climate.umt.edu/maintenance/', station: 'station', map: true },
   build:       { url: 'https://mesonet.climate.umt.edu/build/',       station: 'station', map: true },
   snowpack:    { url: 'https://snow.climate.umt.edu/',                station: null,      map: true },
-  aq:          { url: 'https://mesonet2.climate.umt.edu/air/',        station: null,      map: true },
+  aq:          { url: 'https://mesonet.climate.umt.edu/air/',        station: null,      map: true },
   website:     { url: 'https://next.climate.umt.edu/',                station: null,      map: false },
 };
 const VIEWS = [

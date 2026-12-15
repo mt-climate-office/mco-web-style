@@ -26,9 +26,9 @@ tags), inline [`snippets/anti-flash.html`](snippets/anti-flash.html), and add
 
 ```html
 <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.5.0/theme/mco-theme.css"
+      href="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@2.0.0/theme/mco-theme.css"
       integrity="sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.5.0/core/mco-core.js"
+<script src="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@2.0.0/core/mco-core.js"
         integrity="sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6" crossorigin="anonymous"></script>
 ```
 
@@ -114,7 +114,7 @@ MCO.summary.forStation({ station: s.station, lat: s.latitude, lon: s.longitude,
 mph) and every threshold is tested in US units; `units: 'si'` changes only
 how the two amounts print (mm, m/s). Rows may carry a Mountain wall-clock
 string or epoch ms. The fetcher needs `connect-src`
-`https://mesonet2.climate.umt.edu https://api.weather.gov` (§ CSP notes).
+`https://mesonet.climate.umt.edu https://api.weather.gov` (§ CSP notes).
 
 Map apps add `map/mco-map.js` (targets MapLibre GL 6.x, which it imports for
 you — `MCO.map.loadMapLibre()`; the import map in `snippets/head.html` carries
@@ -142,7 +142,7 @@ A consumer's unit tests (vitest, `node:test`) use the same pinned bytes the
 page loads, not a copy. The kit has no package, so:
 
 1. Fetch the pinned files once, for example
-   `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@1.5.0/core/mco-core.js`
+   `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@2.0.0/core/mco-core.js`
    and `…@0.19.0/photos/mco-photos.js`, into a cache directory, and check
    each against the `integrity` hash your `index.html` pins (sha384, base64)
    before using it. A mismatch fails the run.
@@ -185,7 +185,7 @@ CSS custom properties, kept in lockstep by CI.
 | `palette/mco-palette.js` | `window.MCO.palette`: approved data ramps (OKLab sampling, per-theme 3:1 spans), Tol categoricals, the station-network registry | apps that color data |
 | `places/mco-places.js` | `window.MCO.places`: place search. A typed county, reservation, tribe, town or ZIP code → its point → the nearest stations with distances (haversine); `initPlaceSearch` on `MCO.initSearchBox`; Near me on an explicit press. Load after `mco-core.js` | apps with a station search |
 | `places/mt-places.json` | The Montana gazetteer (US Census 2026 Gazetteer Files, public domain; 930 places). Fetched by `mco-places.js` from its own tag; `tools/vendor-places.mjs` regenerates it | — (data) |
-| `summary/mco-summary.js` | `window.MCO.summary`: the plain-language conditions line ("Partly cloudy tonight, calm, no precipitation in 3 days."). Pure `summarize()` and its phrase rules, `inputFrom()` for API rows, and an optional fetcher (`forStation()`: mesonet2 + api.weather.gov) that never rejects | apps that show current conditions |
+| `summary/mco-summary.js` | `window.MCO.summary`: the plain-language conditions line ("Partly cloudy tonight, calm, no precipitation in 3 days."). Pure `summarize()` and its phrase rules, `inputFrom()` for API rows, and an optional fetcher (`forStation()`: mesonet + api.weather.gov) that never rejects | apps that show current conditions |
 | `photos/mco-photos.js` | `window.MCO.photos`: Mesonet station photos from data2. Camera schedule, capture slots, Mountain wall clock ↔ UTC, frame and manifest URLs, the manifest reader, the public / staff view rules, and `initPhotoControls` (date, time, direction). Load after `mco-core.js` | apps that show station photos |
 | `map/data/*.geojson` | Montana state / county / tribal boundaries (+ `data.R` provenance) — **vendor these into the app repo** (both migrated consumers do); cross-origin fetching just adds `cdn.jsdelivr.net` to `connect-src` for no benefit | map apps |
 | `tokens/tokens.json` | Design tokens as JSON | non-vanilla consumers |
@@ -195,7 +195,7 @@ CSS custom properties, kept in lockstep by CI.
 | `exemplar/` | Reference station-map app — every HOUSE-STYLE convention composed, with §-cited comments | new-app template |
 | `tools/` | CI gates (tokens, contrast, SRI, axe + keyboard probes), `conformance.mjs` (score a consumer), `consumer-verify.mjs` (verify-harness skeleton), `preview/` (live social card) | kit maintainers, migrators |
 
-## SRI hashes — v1.5.0
+## SRI hashes — v2.0.0
 
 ```
 theme/mco-theme.css      sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn
@@ -205,7 +205,7 @@ map/cog-protocol.js      sha384-lwN2FaUyI4JiDktg2vvSnSVAZ0izKJ9v7Uz/b+p6Z0d3P73P
 palette/mco-palette.js   sha384-mtdhOYFvyU0JAkjqYKGQdb01xBkaJEHn9EKyEXVFQw4TCdz3l0M+T/tYHlHhj6aJ
 photos/mco-photos.js     sha384-hSCdglCTRDvhI6uURav/0deADiDAl+SPXF7WlYJoApm/QQSm1DB4HI5kQalK1Krn
 places/mco-places.js     sha384-o466EG179AbHeGgIqShv/SOZJey7dpFZmoau7VQ/MndZu2FhUoTjRaHrBVBGnGxz
-summary/mco-summary.js   sha384-Ddz8IQRrF2NGqAKlZHghk0YqkH8nbk/pEYc5RsZgRAcSDYYgxNx2rK52UcUq2Bk0
+summary/mco-summary.js   sha384-8ocjMj/Q0eG+8OcQvyW3DxSgZ9wAr1M4PJGeU17CrJOYk/GMLGFSryyREjvfb62j
 ```
 
 Recompute with `tools/sri.sh`. CI (`tools/check-sri.mjs`) fails if this table,
@@ -263,7 +263,7 @@ GitHub-Pages meta-tag pattern) need:
 - `img-src`: add `https://cdn.jsdelivr.net` if you hot-link kit assets
 - `connect-src`: add `https://cdn.jsdelivr.net` for `mco-places.js`, which
   fetches its gazetteer and the reservation boundaries from the pinned tag
-- `connect-src`: add `https://mesonet2.climate.umt.edu https://api.weather.gov`
+- `connect-src`: add `https://mesonet.climate.umt.edu https://api.weather.gov`
   if you call `MCO.summary.load()` / `forStation()`. The pure functions fetch
   nothing. A forecast URL that NWS hands back on any other host is never
   fetched, so no further origin is needed.

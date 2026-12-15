@@ -4,6 +4,27 @@ All notable changes to mco-web-style. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows the SemVer
 policy in README.md.
 
+## [2.0.0] — 2026-12-15
+
+MAJOR: the Mesonet host is `mesonet.climate.umt.edu` again. On 2026-12-15 it
+moved to the same CloudFront distribution as `mesonet2.climate.umt.edu`;
+both names serve the same bytes, and mesonet2 keeps working. MAJOR because a
+default changes; nothing is renamed or removed.
+
+- **`MCO.summary`**: `S.API` is now `https://mesonet.climate.umt.edu/api/v2/`.
+  An app that calls `load()` or `forStation()` without `api` needs
+  `https://mesonet.climate.umt.edu` in CSP `connect-src`.
+- **HOUSE-STYLE §4 *One Mesonet origin***: `MESONET_ORIGIN` is
+  `https://mesonet.climate.umt.edu`. The exemplar follows it.
+- **`tools/conformance.mjs`**: the one-origin check now fails a hard-coded
+  `/dash` or `/api` link on either host (it checked only `mesonet` before).
+- The live checks (`check-places`, `check-partners`, the family audit) read
+  `mesonet.climate.umt.edu`.
+
+Migrating: set `MESONET_ORIGIN`, the CSP `connect-src` and README `## Data`
+to `https://mesonet.climate.umt.edu`, and pin 2.0.0 with the new SRI. Only
+`summary/mco-summary.js` changed bytes; the other hashes are those of 1.5.0.
+
 ## [1.5.0] — 2026-12-09
 
 MINOR: the partner stations, so every map of HydroMet stations shows the
