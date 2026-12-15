@@ -408,8 +408,8 @@ test('forStation: four requests, one sentence', async () => {
   ], log));
   const r = await S.forStation({ station: 'x', lat: 46.123456, lon: -113.98765, now: NOW });
   assert.equal(r.text, 'Partly cloudy tonight, calm after gusts to 39 mph earlier, no precipitation in 2 days.');
-  assert.ok(log.some((u) => u === 'https://mesonet2.climate.umt.edu/api/v2/latest/?stations=x&type=json&units=us'));
-  assert.ok(log.some((u) => u === 'https://mesonet2.climate.umt.edu/api/v2/observations/hourly/?stations=x&type=json&units=us&elements=ppt,windgust&level=2&start_time=2026-09-30'));
+  assert.ok(log.some((u) => u === 'https://mesonet.climate.umt.edu/api/v2/latest/?stations=x&type=json&units=us'));
+  assert.ok(log.some((u) => u === 'https://mesonet.climate.umt.edu/api/v2/observations/hourly/?stations=x&type=json&units=us&elements=ppt,windgust&level=2&start_time=2026-09-30'));
   assert.ok(log.some((u) => u === 'https://api.weather.gov/points/46.1235,-113.9877'));
 });
 

@@ -38,11 +38,11 @@ const badLine = (re) => bad.split('\n').find((l) => re.test(l)) || '';
 
 test('origin: MESONET_ORIGIN declared, no old links; canonical and comments allowed', () => {
   assert.match(line(/one MESONET_ORIGIN constant/), /^\s*✓/);
-  assert.match(line(/no mesonet\.climate\.umt\.edu\/dash/), /^\s*✓/);
+  assert.match(line(/no hard-coded Mesonet/), /^\s*✓/);
 });
-test('origin: old /dash and /api links without the constant fail, naming them', () => {
+test('origin: hard-coded /dash and /api links on mesonet or mesonet2 fail, naming them', () => {
   assert.match(badLine(/one MESONET_ORIGIN constant/), /^\s*✗/);
-  assert.match(badLine(/no mesonet\.climate\.umt\.edu\/dash/), /^\s*✗.*mesonet\.climate\.umt\.edu\/dash\/next\/\?s=aceabsar.*mesonet\.climate\.umt\.edu\/api\/v2\/stations\//);
+  assert.match(badLine(/no hard-coded Mesonet/), /^\s*✗.*mesonet\.climate\.umt\.edu\/dash\/next\/\?s=aceabsar.*mesonet\.climate\.umt\.edu\/api\/v2\/stations\/.*mesonet2\.climate\.umt\.edu\/api\/v2\/docs/);
 });
 
 const run = (dir) => execFileSync(process.execPath,

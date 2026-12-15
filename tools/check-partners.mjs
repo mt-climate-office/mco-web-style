@@ -184,7 +184,7 @@ if (LIVE) {
     }
   });
   test('live: no ID is in the Mesonet station catalog', async () => {
-    const r = await fetch('https://mesonet2.climate.umt.edu/api/v2/stations/?type=json');
+    const r = await fetch('https://mesonet.climate.umt.edu/api/v2/stations/?type=json');
     assert.equal(r.status, 200, `INVALID ${r.status}`);
     const cat = await r.json();
     assert.ok(Array.isArray(cat) && cat.length > 100, `INVALID catalog of ${cat.length}`);

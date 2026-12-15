@@ -13,7 +13,7 @@
 
      node tools/check-places.mjs           # the suite (CI)
      node tools/check-places.mjs --live    # also check against the live
-                                           # station catalog on mesonet2, and,
+                                           # station catalog on mesonet, and,
                                            # with KIT_TAG=X.Y.Z, the files
                                            # jsDelivr serves for that tag */
 import { test } from 'node:test';
@@ -451,8 +451,8 @@ test('nearMe: locate, then the nearest stations', async () => {
 
 /* ── Live (opt-in) ───────────────────────────────────────────────────────── */
 
-test('live: the station catalog on mesonet2 fits the gazetteer', { skip: !LIVE }, async () => {
-  const res = await fetch('https://mesonet2.climate.umt.edu/api/v2/stations/?type=json', { signal: AbortSignal.timeout(30000) });
+test('live: the station catalog on mesonet fits the gazetteer', { skip: !LIVE }, async () => {
+  const res = await fetch('https://mesonet.climate.umt.edu/api/v2/stations/?type=json', { signal: AbortSignal.timeout(30000) });
   assert.ok(res.ok, `HTTP ${res.status}`);
   const live = await res.json();
   const counties = new Set(places.filter((p) => p.kind === 'county').map((p) => p.keywords[0].toLowerCase()));

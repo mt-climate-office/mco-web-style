@@ -6,9 +6,9 @@
 
 // ── Config ───────────────────────────────────────────────────────────────────
 
-// The Mesonet host for the dashboard and the API. At the cutover this becomes
-// 'https://mesonet.climate.umt.edu'. Change it here, and in the CSP and README.
-const MESONET_ORIGIN = 'https://mesonet2.climate.umt.edu';
+// The Mesonet host for the dashboard and the API. Change it here, and in the
+// CSP and README.
+const MESONET_ORIGIN = 'https://mesonet.climate.umt.edu';
 const API_BASE = `${MESONET_ORIGIN}/api`;
 const STATIONS_URL = `${API_BASE}/stations/?type=json`;
 const API_DOCS_URL = `${MESONET_ORIGIN}/api/v2/docs`;
