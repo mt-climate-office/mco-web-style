@@ -4,6 +4,33 @@ All notable changes to mco-web-style. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows the SemVer
 policy in README.md.
 
+## [Unreleased] — 3.0.0
+
+MAJOR: the University of Montana affiliation. MAJOR because the credit
+string changes; nothing is renamed or removed.
+
+- **`MCO.credit()`** now reads `… · Montana Climate Office · University of
+  Montana · climate.umt.edu`. Every footer, Data section and export that
+  draws from it changes with it.
+- **`MCO.initInfoModal({affiliation: true})`** adds the UM block as the last
+  child of `.info-modal-box`: the UM mark pair and `MCO.AFFILIATION`.
+  Pass `{base}` in place of `true` when the kit is bundled.
+- **`MCO.affiliation({base})`** builds the same block for a site footer;
+  **`MCO.KIT_BASE`** is the kit root `mco-core.js` loaded from.
+- **`assets/um-mark-on-light.svg`, `um-mark-on-dark.svg`**: the UM mark in
+  maroon (#70002E) and white. ⚠ Placeholder geometry until UM Marketing's
+  official SVG replaces it; it lacks the ®.
+- **Theme**: `.mco-affiliation`, `.mco-um-mark` (the pair follows the page
+  theme, as the wordmark does).
+- **HOUSE-STYLE §1**: where the affiliation goes (help modal, credit line,
+  site footer; never the bar), and the help-modal rule.
+- **`tools/conformance.mjs`**: the help modal must turn the affiliation on.
+
+Migrating: pass `affiliation: true` to `MCO.initInfoModal`. Images load from
+the kit's jsDelivr tag, so CSP `img-src` needs `https://cdn.jsdelivr.net`
+(already there for the favicons). Check any test or export snapshot that
+holds the old credit text. Pin 3.0.0 with the new SRI.
+
 ## [2.0.0] — 2026-12-15
 
 MAJOR: the Mesonet host is `mesonet.climate.umt.edu` again. On 2026-12-15 it

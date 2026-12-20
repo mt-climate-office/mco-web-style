@@ -146,7 +146,7 @@
   // Brand SVGs on the same tag, fetched with CORS the way an export draws
   // them onto a canvas: decode() fails on a 404, a CSP block or no CORS.
   var base = pinned.replace(/core\/mco-core\.js$/, '');
-  Promise.all(['mco-logo.svg', 'mco-wordmark.svg', 'mco-wordmark-on-dark.svg', 'mco-wordmark-on-light.svg'].map(function (f) {
+  Promise.all(['mco-logo.svg', 'mco-wordmark.svg', 'mco-wordmark-on-dark.svg', 'mco-wordmark-on-light.svg', 'um-mark-on-dark.svg', 'um-mark-on-light.svg'].map(function (f) {
     var img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + 'assets/' + f;
     return img.decode();
   })).then(function () { mark('r-brand', true); }, function () { mark('r-brand', false); });

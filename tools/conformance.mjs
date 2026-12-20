@@ -153,6 +153,10 @@ if (modal) {
   const dw = details.map((m) => words(strip(m[1])));
   check('Help', 'help modal: ≤ 2 <details>, ≤ 80 words each — kit 1.0.0', dw.length <= 2 && dw.every((n) => n <= 80),
     dw.length ? `${dw.length} × [${dw.join(', ')}] words` : 'none', false, true);
+  // The UM affiliation closes every help modal (HOUSE-STYLE §1): the kit
+  // adds it when the app passes affiliation: true (or {base}).
+  check('Help', 'help modal carries the UM affiliation (initInfoModal affiliation) — kit 3.0.0',
+    /\baffiliation\s*:\s*(?:true|\{)/.test(js));
 } else {
   na('Help', 'help modal checks', 'no #info-modal in the page');
 }
