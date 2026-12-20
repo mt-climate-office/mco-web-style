@@ -133,10 +133,18 @@ is drift, not precedent.
 
 **Voice.** Plain, confident, unhedged. Help is short: see *Help and docs*
 below. Footers and exports credit
-`Montana Climate Office · climate.umt.edu`, always through `MCO.credit({source})`
-(0.9.0), so the wording and the `·` separator (never `|`) are identical
-everywhere. Pages with room carry a `.mco-footer`. Full-viewport map apps put
+`Montana Climate Office · University of Montana · climate.umt.edu`, always
+through `MCO.credit({source})` (0.9.0; the university since 3.0.0), so the
+wording and the `·` separator (never `|`) are identical everywhere. Pages with room carry a `.mco-footer`. Full-viewport map apps put
 the credit in the info modal's Data section and their exports instead.
+
+**University of Montana.** The office is a service of the University of
+Montana, and every product says so the same way (Kyle, 2026-12-20). Three places, nowhere else:
+the help modal (the mark and `MCO.AFFILIATION`, below), the credit line
+(text only), and a site footer (`MCO.affiliation()`). Never in the bar.
+The mark is UM's: use only the pair in `assets/` (maroon on light, white on
+dark and high contrast). Never recolor, stretch, box or redraw it
+(umt.edu/brand).
 
 **Help and docs: how to write them.** Kyle, 2026-11-14: "Humans need quick
 and easy." `mco-website-next/docs/VOICE.md` binds all copy. Read it first,
@@ -178,6 +186,11 @@ in this order: **What this shows**, **How to use it**, **Share or bookmark**,
   .info-section code, .info-section kbd { white-space: nowrap; }
   ```
 - A first-visit intro is the same modal. No separate intro copy.
+- **The UM affiliation closes every help modal** (Kyle, 2026-12-20). Pass
+  `affiliation: true` to `MCO.initInfoModal`. The kit adds the University
+  of Montana mark and one sentence, `MCO.AFFILIATION`, after the Data
+  section. Never hand-write it. It is not a section and does not count
+  toward the 150 words.
 
 *Sentences.* 15 words or fewer, one idea each. No parentheses, no
 semicolons. Present tense, second person or imperative. Say what it is, not
@@ -226,7 +239,9 @@ narrative, rationale, history and feature tours. Git keeps them.
 >
 > **Data**
 > Montana Mesonet API, checked every 5 minutes.
-> Montana Mesonet · Montana Climate Office · climate.umt.edu
+> Montana Mesonet · Montana Climate Office · University of Montana · climate.umt.edu
+>
+> *(the UM mark and the affiliation statement, added by the kit)*
 
 ---
 

@@ -9,8 +9,9 @@
    Contents: constants · storage · strings · Mountain-time helpers · fetch ·
    reduced motion (live) · viewport (compact/touch) · keyboard · live-region
    plumbing · toast · theme · tokens from JS · page title, social meta,
-   credit · announcements · notice · hidden-table twin · legend toggles ·
-   first-paint hold · overlay metrics · overlays (focus, inert, Esc) ·
+   credit · UM affiliation · announcements · notice · hidden-table twin ·
+   legend toggles · first-paint hold · overlay metrics · overlays (focus,
+   inert, Esc) ·
    drawer · nav rail · bottom control bar · legend in the drawer · station
    panel (sheet) · loading · stepper · segmented fallback · info modal ·
    over-map panel height cap · collapsible panel · collapsible search ·
@@ -32,6 +33,15 @@
   // app-prefixed ('mco-<app>-*') and re-validated on read like URL params —
   // another app (or an old version) may have written something unexpected.
   MCO.THEME_KEY = 'mco-theme';
+
+  // The kit root this file was loaded from ("…/mco-web-style@X.Y.Z/"), so
+  // kit assets (the UM mark) come from the same tag. Null when it cannot be
+  // known (a module bundle, node:vm): pass {base} to MCO.affiliation then.
+  MCO.KIT_BASE = (function () {
+    var s = typeof document !== 'undefined' && document.currentScript && document.currentScript.src;
+    var m = s && /^(.*\/)core\/mco-core\.js(?:[?#].*)?$/.exec(s);
+    return m ? m[1] : null;
+  })();
 
   /* ── Storage (throw-safe: Safari private mode, disabled storage, etc.) ─── */
 
@@ -595,7 +605,37 @@
   // is the middot, never a pipe.
   MCO.credit = function (o) {
     var source = o && o.source;
-    return (source ? source + ' · ' : '') + 'Montana Climate Office · climate.umt.edu';
+    return (source ? source + ' · ' : '') + 'Montana Climate Office · University of Montana · climate.umt.edu';
+  };
+
+  /* ── UM affiliation (3.0.0) ────────────────────────────────────────────────
+     The one statement of where the office sits, with the University of
+     Montana mark. Help modals carry it at the bottom (MCO.initInfoModal
+     {affiliation: true}); a site footer can place MCO.affiliation() itself.
+     The mark is a fixed-color pair, one per surface, like the MCO wordmark:
+     maroon on light, white on dark and high contrast. UM rules: never
+     recolor, stretch, box or redraw the mark (umt.edu/brand). */
+  MCO.AFFILIATION = 'The Montana Climate Office is a service of the University of Montana.';
+  // → <div class="mco-affiliation">: the mark pair and the statement. Without
+  // a kit base (MCO.KIT_BASE or {base}) it is the statement alone.
+  MCO.affiliation = function (opts) {
+    var base = (opts && opts.base) || MCO.KIT_BASE;
+    var el = document.createElement('div');
+    el.className = 'mco-affiliation';
+    if (base) {
+      [['on-light', 'is-on-light'], ['on-dark', 'is-on-dark']].forEach(function (v) {
+        var img = document.createElement('img');
+        img.className = 'mco-um-mark ' + v[1];
+        img.src = base + 'assets/um-mark-' + v[0] + '.svg';
+        img.alt = 'University of Montana';
+        img.width = 175; img.height = 32;   // the mark is 1359 × 248
+        el.appendChild(img);
+      });
+    }
+    var p = document.createElement('p');
+    p.textContent = MCO.AFFILIATION;
+    el.appendChild(p);
+    return el;
   };
   // The order the 3-state toggle steps through.
   MCO.THEME_CYCLE = ['dark', 'light', 'high-contrast'];
@@ -2783,6 +2823,11 @@
      puts focus on the close button (.modal-close / [data-close-modal]),
      whichever way the dialog opened.
 
+     The UM affiliation (opt-in, 3.0.0; every help modal turns it on):
+       MCO.initInfoModal({ dialog, trigger, affiliation: true })
+     appends MCO.affiliation() as the box's last child. Pass {base} in place
+     of true when MCO.KIT_BASE is null (a bundle).
+
      First-visit intro (opt-in):
        var modal = MCO.initInfoModal({ dialog, trigger,
          intro: { key: 'mco-<app>-intro', skip: hasDeepLink } });
@@ -2799,6 +2844,14 @@
     var trigger = opts.trigger;
     var intro = opts.intro || null;
     var opener = null;
+
+    // {affiliation: true}: the UM block goes last in the box (HOUSE-STYLE §1).
+    if (opts.affiliation) {
+      var box = dialog.querySelector('.info-modal-box') || dialog;
+      if (!box.querySelector(':scope > .mco-affiliation')) {
+        box.appendChild(MCO.affiliation(typeof opts.affiliation === 'object' ? opts.affiliation : null));
+      }
+    }
 
     // e: the trigger's click. WebKit does not focus a tapped button, so the
     // active element is then whatever held focus before (a drawer); the

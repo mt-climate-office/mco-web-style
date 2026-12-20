@@ -563,6 +563,7 @@ function initHelp() {
     dialog: els.help,
     trigger: document.getElementById('btn-info'),
     intro: { key: STORAGE.intro, skip: state.hasDeepLink },
+    affiliation: true,
   });
 }
 

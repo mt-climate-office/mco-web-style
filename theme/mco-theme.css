@@ -795,8 +795,20 @@ a.nav-btn { text-decoration: none; }
 .mco-wordmark { display: block; width: auto; }
 .mco-footer .mco-wordmark { margin: 0 auto var(--space-3); }
 :root:not([data-theme="light"]) .mco-wordmark.is-on-light,
-[data-theme="light"] .mco-wordmark.is-on-dark { display: none; }
+[data-theme="light"] .mco-wordmark.is-on-dark,
+:root:not([data-theme="light"]) .mco-um-mark.is-on-light,
+[data-theme="light"] .mco-um-mark.is-on-dark { display: none; }
 .mco-footer-meta { font-family: var(--font-mono); font-size: var(--fs-xs); }
+/* UM affiliation (3.0.0), built by MCO.affiliation(): the University of
+   Montana mark pair (the theme shows one, as with the wordmark) over the one
+   statement. Last in every help modal; centered in a .mco-footer. The mark
+   is never boxed, recolored or stretched (umt.edu/brand); width: auto keeps
+   its ratio. --text-secondary on --bg-surface / --bg-deep. */
+.mco-affiliation { padding-top: 1rem; border-top: 1px solid var(--border); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-secondary); }
+.mco-affiliation p { margin: 0; }
+.mco-um-mark { display: block; height: 32px; width: auto; margin-bottom: var(--space-2); }
+.mco-footer .mco-affiliation { padding-top: 0; border-top: 0; }
+.mco-footer .mco-um-mark { margin-inline: auto; }
 
 /* Card: the IN-FLOW section shell — chart and table cards, sidebar
    blocks, sheet sections. .mco-panel is the over-map glass; this sits in the

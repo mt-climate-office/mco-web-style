@@ -768,7 +768,9 @@
   <img class="mco-wordmark is-on-dark" src="../assets/mco-wordmark-on-dark.svg" alt="Montana Climate Office" width="130" height="48">
   <img class="mco-wordmark is-on-light" src="../assets/mco-wordmark-on-light.svg" alt="Montana Climate Office" width="130" height="48">
   <p>Kit demo · <a href="https://github.com/mt-climate-office/mco-web-style">mco-web-style</a> (MIT)</p>
-  <p id="demo-credit">Montana Climate Office · climate.umt.edu</p>
+  <p id="demo-credit">Montana Climate Office · University of Montana · climate.umt.edu</p>
+  <!-- UM affiliation (3.0.0): MCO.affiliation() fills this; a site footer places it the same way. -->
+  <div id="demo-affiliation"></div>
 </footer>
 
 <script src="../core/mco-core.js"></script>
@@ -987,6 +989,7 @@
   document.addEventListener('mco:themechange', renderPalette);
   document.getElementById('demo-credit').textContent = MCO.credit({ source: 'Boundaries: US Census TIGER' });
   document.getElementById('info-credit').textContent = MCO.credit({ source: 'Boundaries: US Census TIGER' });
+  document.getElementById('demo-affiliation').replaceWith(MCO.affiliation());
 
   /* ── Drawer + sheet ──────────────────────────────────────────────────── */
   document.documentElement.classList.add('mco-autolift');   // toast clears the sheet
@@ -1082,6 +1085,7 @@
     dialog: document.getElementById('info-modal'),
     trigger: document.getElementById('btn-info'),
     intro: { key: INTRO_KEY, skip: location.search.length > 1 },
+    affiliation: true,
   });
   document.getElementById('btn-modal').addEventListener('click', modal.open);
   document.getElementById('btn-intro-reset').addEventListener('click', () => {
