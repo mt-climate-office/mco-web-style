@@ -4,7 +4,7 @@ All notable changes to mco-web-style. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows the SemVer
 policy in README.md.
 
-## [Unreleased] — 3.0.0
+## [3.0.0] — 2026-12-20
 
 MAJOR: the University of Montana affiliation. MAJOR because the credit
 string changes; nothing is renamed or removed.
@@ -18,8 +18,8 @@ string changes; nothing is renamed or removed.
 - **`MCO.affiliation({base})`** builds the same block for a site footer;
   **`MCO.KIT_BASE`** is the kit root `mco-core.js` loaded from.
 - **`assets/um-mark-on-light.svg`, `um-mark-on-dark.svg`**: the UM mark in
-  maroon (#70002E) and white. ⚠ Placeholder geometry until UM Marketing's
-  official SVG replaces it; it lacks the ®.
+  maroon (#70002E) and white, from the Wikimedia Commons SVG of the mark
+  (Kyle, 2026-12-20), its canvas trimmed to the mark.
 - **Theme**: `.mco-affiliation`, `.mco-um-mark` (the pair follows the page
   theme, as the wordmark does).
 - **HOUSE-STYLE §1**: where the affiliation goes (help modal, credit line,

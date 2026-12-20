@@ -26,10 +26,10 @@ tags), inline [`snippets/anti-flash.html`](snippets/anti-flash.html), and add
 
 ```html
 <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@2.0.0/theme/mco-theme.css"
-      integrity="sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@2.0.0/core/mco-core.js"
-        integrity="sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6" crossorigin="anonymous"></script>
+      href="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@3.0.0/theme/mco-theme.css"
+      integrity="sha384-NxShtUPmhpUmIOS2vD8fLSU7w6CZsgWha2Z/kCDwpeFDMmpZzzn2Pue+bj10l6Vr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@3.0.0/core/mco-core.js"
+        integrity="sha384-1bZn1DRvIyMi5puZMrihsJu1rGKd2W7Ne/g1uXqegWPZj/0LV8WZnNJjQoh8buMy" crossorigin="anonymous"></script>
 ```
 
 Everything lands on `window.MCO` (classic scripts — no bundler, no imports).
@@ -142,7 +142,7 @@ A consumer's unit tests (vitest, `node:test`) use the same pinned bytes the
 page loads, not a copy. The kit has no package, so:
 
 1. Fetch the pinned files once, for example
-   `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@2.0.0/core/mco-core.js`
+   `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@3.0.0/core/mco-core.js`
    and `…@0.19.0/photos/mco-photos.js`, into a cache directory, and check
    each against the `integrity` hash your `index.html` pins (sha384, base64)
    before using it. A mismatch fails the run.
@@ -195,11 +195,11 @@ CSS custom properties, kept in lockstep by CI.
 | `exemplar/` | Reference station-map app — every HOUSE-STYLE convention composed, with §-cited comments | new-app template |
 | `tools/` | CI gates (tokens, contrast, SRI, axe + keyboard probes), `conformance.mjs` (score a consumer), `consumer-verify.mjs` (verify-harness skeleton), `preview/` (live social card) | kit maintainers, migrators |
 
-## SRI hashes — v2.0.0
+## SRI hashes — v3.0.0
 
 ```
-theme/mco-theme.css      sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn
-core/mco-core.js         sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6
+theme/mco-theme.css      sha384-NxShtUPmhpUmIOS2vD8fLSU7w6CZsgWha2Z/kCDwpeFDMmpZzzn2Pue+bj10l6Vr
+core/mco-core.js         sha384-1bZn1DRvIyMi5puZMrihsJu1rGKd2W7Ne/g1uXqegWPZj/0LV8WZnNJjQoh8buMy
 map/mco-map.js           sha384-e0qIyit6dZojkXI677UlnDsT21wfxDYDRH6tisxwamJWoUkFoM+T6A3YgkEs6KtE
 map/cog-protocol.js      sha384-lwN2FaUyI4JiDktg2vvSnSVAZ0izKJ9v7Uz/b+p6Z0d3P73PYZFMJoCBVtu3VeU8
 palette/mco-palette.js   sha384-mtdhOYFvyU0JAkjqYKGQdb01xBkaJEHn9EKyEXVFQw4TCdz3l0M+T/tYHlHhj6aJ
