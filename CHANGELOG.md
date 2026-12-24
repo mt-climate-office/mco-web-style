@@ -4,7 +4,7 @@ All notable changes to mco-web-style. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows the SemVer
 policy in README.md.
 
-## [3.0.1] — unreleased (draft)
+## [3.0.1] — 2026-12-24
 
 PATCH: one fix in `MCO.initStepper`. Only `core/mco-core.js` changes.
 Nothing to migrate; consumers re-pin `mco-core.js` with its new SRI.
