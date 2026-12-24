@@ -4,6 +4,28 @@ All notable changes to mco-web-style. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows the SemVer
 policy in README.md.
 
+## [3.0.1] — unreleased (draft)
+
+PATCH: one fix in `MCO.initStepper`. Only `core/mco-core.js` changes.
+Nothing to migrate; consumers re-pin `mco-core.js` with its new SRI.
+
+- **Fix: a tap on a stepper button stepped twice.** The stepper steps on
+  `pointerdown` and skips that press's `click`, but it cleared the skip
+  flag on `pointerleave`. With touch, the pointer leaves as the finger
+  lifts, after `pointerup` and before `click`, so every tap moved two
+  units (two days in the photo explorer's control bar), on iOS Safari and
+  Android Chrome alike. Now the `click` skips only a pointer click
+  (`detail` ≠ 0) whose press already stepped, and `pointerleave` drops the
+  flag only while the press is still down (a mouse dragged off).
+- **Fix: a press that never clicked could swallow the next Enter / Space.**
+  Desktop Chromium after a mouse press dragged off the button; desktop
+  WebKit after a click at a bound disabled the button. Keyboard clicks
+  (`detail` 0) now always step.
+
+Checked with a bare stepper in Chromium and WebKit (desktop, iPhone 15,
+Pixel 7): 3.0.0 fails 6 of 16 input cases, this build passes 16. The click,
+Enter, Space and hold-to-repeat cases are unchanged.
+
 ## [3.0.0] — 2026-12-20
 
 MAJOR: the University of Montana affiliation. MAJOR because the credit

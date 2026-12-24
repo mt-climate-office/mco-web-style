@@ -2700,24 +2700,35 @@
     function stop() { clearTimeout(holdTimer); holdTimer = null; }
     function wire(btn, d) {
       if (!btn) return;
-      btn.addEventListener('click', function () {
-        if (held) { held = false; return; }   // the pointer hold already stepped
-        step(d);
+      var pressing = false;
+      btn.addEventListener('click', function (e) {
+        // A pointer press stepped on pointerdown; this is its click, so it
+        // doesn't step again. A keyboard click (detail 0) always steps, so a
+        // press that never clicked (dragged off, or the bound disabled the
+        // button under it) can't swallow the next Enter / Space.
+        var own = held && e.detail !== 0;
+        held = false;
+        if (!own) step(d);
       });
       if (!repeat) return;
       btn.addEventListener('pointerdown', function (e) {
         if (e.button !== 0 || btn.disabled) return;
-        held = true;
+        held = true; pressing = true;
         step(d);
         var tick = function () { if (btn.disabled) { stop(); return; } step(d); holdTimer = setTimeout(tick, 80); };
         holdTimer = setTimeout(tick, 400);
       });
-      btn.addEventListener('pointerup', stop);
-      // A press dragged off the button never clicks: clear the hold flag, or
-      // the next keyboard activation is swallowed as its click.
-      ['pointerleave', 'pointercancel'].forEach(function (ev) {
-        btn.addEventListener(ev, function () { stop(); held = false; });
+      btn.addEventListener('pointerup', function () { stop(); pressing = false; });
+      // A mouse dragged off while down never clicks: drop the flag. Touch
+      // fires pointerleave AFTER pointerup and before its click (the pointer
+      // leaves as the finger lifts), so a leave after the release keeps it;
+      // clearing it there made every tap step twice (3.0.1).
+      btn.addEventListener('pointerleave', function () {
+        stop();
+        if (pressing) { held = false; pressing = false; }
       });
+      // Scrolling took the touch over: no click follows.
+      btn.addEventListener('pointercancel', function () { stop(); held = false; pressing = false; });
     }
     wire(opts.prev, -1);
     wire(opts.next, 1);
